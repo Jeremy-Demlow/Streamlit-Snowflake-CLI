@@ -37,14 +37,24 @@ echo -e "${BLUE}📍 Repository: ${REPO}${NC}"
 # Prompt for Snowflake credentials
 echo -e "\n${YELLOW}📝 Snowflake Connection Details:${NC}"
 
-read -p "Snowflake Account (e.g., trb65519): " SNOWFLAKE_ACCOUNT
-SNOWFLAKE_ACCOUNT=${SNOWFLAKE_ACCOUNT:-trb65519}
+read -p "Snowflake Account (e.g., abc12345): " SNOWFLAKE_ACCOUNT
+if [ -z "$SNOWFLAKE_ACCOUNT" ]; then
+    echo -e "${RED}❌ Account is required${NC}"
+    exit 1
+fi
 
 read -p "Snowflake User: " SNOWFLAKE_USER
-SNOWFLAKE_USER=${SNOWFLAKE_USER:-jd_service_account_admin}
+if [ -z "$SNOWFLAKE_USER" ]; then
+    echo -e "${RED}❌ User is required${NC}"
+    exit 1
+fi
 
 read -s -p "Snowflake Password: " SNOWFLAKE_PASSWORD
 echo
+if [ -z "$SNOWFLAKE_PASSWORD" ]; then
+    echo -e "${RED}❌ Password is required${NC}"
+    exit 1
+fi
 
 read -p "Snowflake Role (default: ACCOUNTADMIN): " SNOWFLAKE_ROLE
 SNOWFLAKE_ROLE=${SNOWFLAKE_ROLE:-ACCOUNTADMIN}
