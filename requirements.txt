@@ -1,0 +1,26 @@
+# Local development dependencies
+# Note: For deployment to Snowflake, use environment.yml
+
+# Snowflake
+snowflake-connector-python>=3.0.0
+snowflake-snowpark-python>=1.11.0
+snowflake-cli-labs>=2.0.0
+
+# Data & Visualization
+streamlit>=1.31.0
+pandas>=2.0.0
+plotly>=5.18.0
+numpy>=1.24.0
+
+# Data Generation
+faker>=20.0.0
+
+# Development Tools
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# Connection Management Dependencies
+pydantic>=2.0.0
+toml>=0.10.2
+cryptography>=41.0.0
+
